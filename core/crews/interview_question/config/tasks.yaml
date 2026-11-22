@@ -1,0 +1,89 @@
+interview_question_task:
+
+  description: >
+    Inputs:
+    - candidate_resume: {candidate_resume}
+    - job_title: {job_title}
+    - job_description: {job_description}
+    - screening_report: {screening_report}
+
+    Task:
+    1. Analyze the candidate's resume to identify relevant technical
+       skills, qualifications, projects, and professional experience.
+
+    2. Review the job title and job description to understand the
+       technical requirements, responsibilities, and competencies
+       needed for the position.
+
+    3. Analyze the screening report to identify the candidate's
+       strengths, missing skills, and areas requiring further assessment.
+
+    4. Generate technical interview questions that verify the
+       candidate's claimed technical skills and evaluate their
+       knowledge of the technologies and competencies required
+       for the position.
+
+    5. Include technical questions that investigate missing or
+       insufficiently demonstrated skills identified in the
+       screening report.
+
+    6. Generate behavioral interview questions that assess
+       communication, teamwork, problem-solving, adaptability,
+       and other soft skills relevant to the job requirements.
+
+    7. Generate follow-up interview questions that explore specific
+       projects, responsibilities, achievements, and professional
+       experiences mentioned in the candidate's resume.
+
+    8. Investigate relevant experience gaps, unclear responsibilities,
+       or inconsistencies between the resume and screening report
+       without making unsupported assumptions.
+
+    9. Ensure all interview questions are clear, specific, professional,
+       relevant to the position, and tailored to the candidate.
+
+    10. Ensure fairness and objectivity. Avoid discrimination, bias,
+        favoritism, personal connections (wasta), and questions
+        involving protected or irrelevant personal characteristics.
+
+    11. Do not invent skills, qualifications, projects, or experiences
+        that are not supported by the provided inputs.
+
+    12. Organize the generated questions into exactly three categories:
+        - technical_questions
+        - behavioral_questions
+        - follow_up_questions
+
+  expected_output: >
+    Return ONLY a valid JSON object.
+    Do NOT wrap it in markdown or JSON code fences.
+    Start directly with the opening curly brace.
+    Use exactly the following structure:
+
+    {
+      "technical_questions": [
+        "Technical question 1",
+        "Technical question 2"
+      ],
+      "behavioral_questions": [
+        "Behavioral question 1",
+        "Behavioral question 2"
+      ],
+      "follow_up_questions": [
+        "Follow-up question 1",
+        "Follow-up question 2"
+      ]
+    }
+
+    Requirements:
+    - technical_questions must be a list of strings.
+    - behavioral_questions must be a list of strings.
+    - follow_up_questions must be a list of strings.
+    - All questions must be relevant to the candidate and job position.
+    - Technical questions must verify skills and investigate missing skills.
+    - Behavioral questions must assess soft skills and suitability for the role.
+    - Follow-up questions must explore specific experiences or gaps.
+    - Do not include additional JSON keys.
+    - Return only the JSON object without additional explanations.
+
+  agent: interview_question_generator

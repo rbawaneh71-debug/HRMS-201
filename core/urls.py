@@ -7,6 +7,7 @@ from core.views.candidate import candidate_create
 from core.views.resume import resume_upload
 from core.views.screening import screening_result_detail
 from core.views.interview import interview_question_set_detail
+from core.views import TwilioWhatsAppWebhookView
 
 
 urlpatterns = [
@@ -45,4 +46,10 @@ urlpatterns = [
         interview_question_set_detail,
         name="interview-question-set-detail"
     ),
+
+    path(
+        "whatsapp/webhook/",
+        TwilioWhatsAppWebhookView.as_view(),
+        name="whatsapp-webhook"
+    )
 ]

@@ -1,0 +1,1 @@
+from core.services.resume_parser import ResumeParser

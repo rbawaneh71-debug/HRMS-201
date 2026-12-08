@@ -1,0 +1,63 @@
+resume_screening_task:
+  description: >
+    Inputs:
+    - candidate_resume: {candidate_resume}
+    - job_title: {job_title}
+    - job_description: {job_description}
+    - required_skills: {required_skills}
+
+    Task:
+    1. Analyze the candidate's resume and extract relevant information,
+       including education, qualifications, and work experience.
+
+    2. Compare the candidate's qualifications and experience against
+       the job title, description, and required skills.
+
+    3. Extract the candidate's technical skills and soft skills.
+
+    4. Identify the candidate's strengths and missing or insufficiently
+       demonstrated skills based on the job requirements.
+
+    5. Calculate an overall match score between 0 and 100 based on
+       how well the candidate meets the job requirements.
+
+    6. Ensure the evaluation is fair, objective, and supported by evidence
+       from the resume. Do not assume or invent qualifications.
+       Avoid discrimination, bias, or favoritism based on race, gender,
+       ethnicity, personal connections, or other irrelevant factors.
+
+    7. Provide exactly one recommendation:
+       - "proceed": Strong match, recommend for interview.
+       - "hold": Partial match or insufficient information, needs human review.
+       - "reject": Weak match, recommend rejection for human review.
+
+    8. Write a short 2-3 sentence summary justifying the score
+       and recommendation based on the candidate's qualifications.
+
+  expected_output: >
+    Return ONLY a valid JSON object.
+    Do NOT wrap it in markdown or JSON code fences.
+    Start directly with the opening curly brace.
+    Use exactly the following structure:
+
+    {
+      "score": 0,
+      "extracted_technical_skills": ["skill1", "skill2"],
+      "extracted_soft_skills": ["skill1", "skill2"],
+      "strengths": ["strength1", "strength2"],
+      "missing_skills": ["skill1", "skill2"],
+      "recommendation": "proceed",
+      "summary": "A short justification of the score and recommendation."
+    }
+
+    Requirements:
+    - score must be an integer between 0 and 100.
+    - extracted_technical_skills must be a list of strings.
+    - extracted_soft_skills must be a list of strings.
+    - strengths must be a list of strings.
+    - missing_skills must be a list of strings.
+    - recommendation must be exactly one of: "proceed", "hold", or "reject".
+    - summary must contain 2-3 sentences.
+    - Return only the JSON object without additional explanations.
+
+  agent: resume_screening_agent

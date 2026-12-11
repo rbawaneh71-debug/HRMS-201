@@ -1,6 +1,6 @@
 import json
 
-from crewai.flow import Flow, start, listen
+from crewai.flow import Flow, start, listen, router, or_
 from django.db import transaction
 
 from core.crews import ResumeScreeningCrew, InterviewQuestionCrew
@@ -43,8 +43,22 @@ class HrPipelineFlow(Flow[HRPipelineState]):
 
         return self.state.screening_output
 
+    @router(screen_resume)
+    def route_screening(self):
+
+        recommendation = str(
+            self.state.screening_output.get(
+                "recommendation", "hold"
+            )
+        ).lower().strip()
+
+        if recommendation not in VALID_RECOMMENDATIONS:
+            recommendation = "hold"
+
+        return recommendation
+
     # STEP 2: Generate Interview Questions
-    @listen(screen_resume)
+    @listen(or_("proceed", "hold"))
     async def generate_questions(self):
 
         if "error" in self.state.screening_output:
@@ -73,6 +87,17 @@ class HrPipelineFlow(Flow[HRPipelineState]):
 
         return self.state.interview_output
 
+    @listen("reject")
+    def handle_reject(self):
+
+        self.state.interview_output = {}
+
+        self.state.final_output = {
+            "screening_report": self.state.screening_output,
+            "interview_questions": None,
+        }
+
+        return self.state.final_output
     # STEP 3: Combine Results
     @listen(generate_questions)
     def combine_results(self):
@@ -140,20 +165,23 @@ class HrPipelineFlow(Flow[HRPipelineState]):
                 raw_report=report,
             )
 
-            question_set = InterviewQuestionSet.objects.create(
-                candidate=candidate,
-                job_position=job_position,
-                screening_result=screening,
-                technical_questions=questions.get(
-                    "technical_questions", []
-                ),
-                behavioral_questions=questions.get(
-                    "behavioral_questions", []
-                ),
-                follow_up_questions=questions.get(
-                    "follow_up_questions", []
-                ),
-            )
+            question_set = None
+
+            if questions and recommendation != "reject":
+                question_set = InterviewQuestionSet.objects.create(
+                    candidate=candidate,
+                    job_position=job_position,
+                    screening_result=screening,
+                    technical_questions=questions.get(
+                        "technical_questions", []
+                    ),
+                    behavioral_questions=questions.get(
+                        "behavioral_questions", []
+                    ),
+                    follow_up_questions=questions.get(
+                        "follow_up_questions", []
+                    ),
+                )
 
         return screening, question_set
 

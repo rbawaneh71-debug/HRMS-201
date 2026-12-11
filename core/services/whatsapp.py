@@ -133,10 +133,21 @@ class WhatsAppService:
     # ------------------------------------------------------------------
     @staticmethod
     def format_results(candidate, job, screening, questions) -> str:
-        """Build the reply: the screening summary, then the interview questions."""
+        """Build the screening report and interview questions."""
+
         text = _format_screening(candidate, job, screening)
-        if questions is not None:
-            text += "\n\n" + _format_questions(candidate, job, questions)
+
+        if screening.recommendation == "reject":
+            text += (
+                "\n\nNo interview questions: "
+                "the candidate was rejected at screening."
+            )
+
+        elif questions is not None:
+            text += "\n\n" + _format_questions(
+                candidate, job, questions
+            )
+
         return text
 
     # ------------------------------------------------------------------

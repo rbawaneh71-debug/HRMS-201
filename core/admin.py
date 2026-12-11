@@ -8,6 +8,9 @@ from core.models import (
     Resume,
     ScreeningResult,
     InterviewQuestionSet,
+    InterviewSession,
+    InterviewAnswer,
+    AnswerEvaluation,
 )
 
 
@@ -68,6 +71,64 @@ class InterviewQuestionSetAdmin(admin.ModelAdmin):
         "candidate__full_name",
         "job_position__title",
     )
+
+    @admin.register(InterviewSession)
+    class InterviewSessionAdmin(admin.ModelAdmin):
+        list_display = (
+            "id",
+            "candidate",
+            "job_position",
+            "status",
+            "current_index",
+            "created_at",
+        )
+
+        list_filter = (
+            "status",
+            "job_position",
+            "created_at",
+        )
+
+        search_fields = (
+            "candidate__full_name",
+            "candidate_number",
+        )
+
+    @admin.register(InterviewAnswer)
+    class InterviewAnswerAdmin(admin.ModelAdmin):
+        list_display = (
+            "id",
+            "session",
+            "order",
+            "category",
+            "answered_at",
+        )
+
+        list_filter = (
+            "category",
+            "answered_at",
+        )
+
+        search_fields = (
+            "question_text",
+            "answer_text",
+        )
+
+    @admin.register(AnswerEvaluation)
+    class AnswerEvaluationAdmin(admin.ModelAdmin):
+        list_display = (
+            "id",
+            "session",
+            "interview_score",
+            "final_score",
+            "final_recommendation",
+            "generated_at",
+        )
+
+        list_filter = (
+            "final_recommendation",
+            "generated_at",
+        )
 
 
     list_filter = ("job_position", "generated_at")

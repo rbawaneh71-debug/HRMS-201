@@ -145,10 +145,17 @@ class PipelineService:
             .first()
         )
 
+        if screening is None:
+            return None, None
+
+        if screening.recommendation == "reject":
+            return screening, None
+
         questions = (
             InterviewQuestionSet.objects.filter(
                 candidate=candidate,
                 job_position=job_position,
+                screening_result=screening,
             )
             .order_by("-generated_at")
             .first()

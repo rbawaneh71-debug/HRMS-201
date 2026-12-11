@@ -70,4 +70,7 @@ class InterviewQuestionSetAdmin(admin.ModelAdmin):
     )
 
 
+    list_filter = ("job_position", "generated_at")
+
+
 # Register your models here.

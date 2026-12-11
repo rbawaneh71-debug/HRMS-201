@@ -8,9 +8,14 @@ from core.views.resume import resume_upload
 from core.views.screening import screening_result_detail
 from core.views.interview import interview_question_set_detail
 from core.views import TwilioWhatsAppWebhookView
+from core.views.interview_views import (
+    SendInterviewView,
+    InterviewDetailView,
+    RecordAnswerView,
+    EvaluateInterviewView,
+)
 
-
-urlpatterns = [
+urlpatterns = {
     path(
         "departments/",
         department_create,
@@ -51,5 +56,55 @@ urlpatterns = [
         "whatsapp/webhook/",
         TwilioWhatsAppWebhookView.as_view(),
         name="whatsapp-webhook"
-    )
-]
+    ),
+
+    # Interview Session Endpoints
+    path(
+        "interviews/send/",
+        SendInterviewView.as_view(),
+        name="send-interview",
+    ),
+
+    path(
+        "interviews/<int:pk>/",
+        InterviewDetailView.as_view(),
+        name="interview-detail",
+    ),
+
+    path(
+        "interviews/<int:pk>/answer/",
+        RecordAnswerView.as_view(),
+        name="record-interview-answer",
+    ),
+
+    path(
+        "interviews/<int:pk>/evaluate/",
+        EvaluateInterviewView.as_view(),
+        name="evaluate-interview",
+    ),
+
+    # Interview Session Endpoints
+    path(
+        "interviews/send/",
+        SendInterviewView.as_view(),
+        name="send-interview",
+    ),
+
+    path(
+        "interviews/<int:pk>/",
+        InterviewDetailView.as_view(),
+        name="interview-detail",
+    ),
+
+    path(
+        "interviews/<int:pk>/answer/",
+        RecordAnswerView.as_view(),
+        name="record-interview-answer",
+    ),
+
+    path(
+        "interviews/<int:pk>/evaluate/",
+        EvaluateInterviewView.as_view(),
+        name="evaluate-interview",
+    ),
+}

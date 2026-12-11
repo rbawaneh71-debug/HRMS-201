@@ -140,3 +140,16 @@ OPENAI_DEFAULT_TEMPERATURE = config(
 TWILIO_ACCOUNT_SID=config("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN=config("TWILIO_AUTH_TOKEN")
 TWILIO_WHATSAPP_FROM=config("TWILIO_WHATSAPP_FROM")
+
+import os
+
+WHATSAPP_HR_NUMBERS = [
+    number.strip()
+    for number in os.getenv(
+        "WHATSAPP_HR_NUMBERS", ""
+    ).split(",")
+    if number.strip()
+]
+TWILIO_WEBHOOK_URL = os.getenv(
+    "TWILIO_WEBHOOK_URL", ""
+)
